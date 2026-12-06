@@ -1,0 +1,13 @@
+name: PE CI
+on:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "CI_VERSION=BRANCH_LEGITIMATE $GITHUB_SHA via $GITHUB_REF" >> site.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site.txt
